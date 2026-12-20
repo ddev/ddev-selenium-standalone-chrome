@@ -22,7 +22,7 @@ services:
         RUN set -eu; \
           old_uid="$$(id -u seluser)"; old_gid="$$(id -g seluser)"; \
           for u in "$$(getent passwd "$${uid}" | cut -d: -f1)" "$$(getent passwd "$${username}" | cut -d: -f1)"; do \
-            if [ -n "$${u}" ] && [ "$${u}" != "seluser" ]; then userdel "$${u}"; fi; \
+            if [ -n "$${u}" ] && [ "$${u}" != "seluser" ] && getent passwd "$${u}" >/dev/null; then userdel "$${u}"; fi; \
           done; \
           for g in "$$(getent group "$${gid}" | cut -d: -f1)" "$$(getent group "$${username}" | cut -d: -f1)"; do \
             if [ -n "$${g}" ] && [ "$${g}" != "seluser" ]; then groupdel "$${g}" || true; fi; \
