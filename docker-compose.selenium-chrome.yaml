@@ -62,10 +62,8 @@ services:
     volumes:
       # To enable file uploads in E2E tests.
       - "../:/var/www/html"
-      - ".:/mnt/ddev_config"
-      # Provides mkcert/rootCA.pem to the post-start hook in
-      # config.selenium-standalone-chrome.yaml.
-      - "ddev-global-cache:/mnt/ddev-global-cache"
+      - ".:/mnt/ddev_config:ro"
+      - "ddev-global-cache:/mnt/ddev-global-cache:ro" # The post-start hook in config.selenium-standalone-chrome.yaml reads mkcert/rootCA.pem
     x-ddev:
       ssh-shell: bash
       describe-info: |
