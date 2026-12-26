@@ -36,7 +36,7 @@ ddev composer require drupal/core-dev
 
 After installation, make sure to commit the `.ddev` directory to version control.
 
-The `selenium-chrome` container runs as your host user (same username, UID and GID), so files the browser reads from or writes to the project directory have the same ownership as on the host. To do this, DDEV adds a thin layer to the Selenium image.
+The `selenium-chrome` container runs as your host user (same username, UID and GID), so the browser can read the same project files as you, for example to upload them in tests. To do this, DDEV adds a thin layer to the Selenium image. The project directory is read-only in this container, so the browser can't save files there.
 
 `ddev describe` shows the WebDriver URL and how to watch tests with noVNC.
 
